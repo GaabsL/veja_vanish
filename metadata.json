@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard de Marketing - Veja & Vanish",
+  "description": "Dashboard executivo interativo de performance para a campanha Patrocínio Wallpaper & Calendário Veja e Vanish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
