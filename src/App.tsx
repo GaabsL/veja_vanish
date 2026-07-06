@@ -35,6 +35,7 @@ interface ChannelData {
   clicks?: number;
   likes?: number;
   comments?: number;
+  screenshot?: string;
 }
 
 export default function App() {
@@ -110,7 +111,8 @@ export default function App() {
       engagement: 1.05,
       focus: 'Conversão & Cliques',
       details: 'Responsável pela maior taxa de cliques diretos nas redes (528 cliques). O formato vertical imersivo com link se provou o canal mais rentável da campanha.',
-      clicks: 528
+      clicks: 528,
+      screenshot: 'https://i.imgur.com/m0zpZQH.png'
     },
     {
       id: 'ig_feed',
@@ -123,7 +125,8 @@ export default function App() {
       focus: 'Branding & Social Proof',
       details: 'Gerou interações de marca valiosas com 80 curtidas e 23 comentários qualificados, mas apresentou menor taxa de engajamento.',
       likes: 80,
-      comments: 23
+      comments: 23,
+      screenshot: 'https://i.imgur.com/BuJTgLX.png'
     },
     {
       id: 'fb_post',
@@ -135,6 +138,7 @@ export default function App() {
       engagement: 1.08,
       focus: 'Eficiência de Custo',
       details: 'Apresentou a maior taxa de engajamento do ecossistema de redes (1,08%). Mostra que o público do Facebook respondeu de forma ultra-proporcional.',
+      screenshot: 'https://i.imgur.com/BuJTgLX.png'
     }
   ];
 
@@ -590,6 +594,22 @@ export default function App() {
                         <p className="text-xs text-zinc-600 mt-3 leading-relaxed">
                           {chan.details}
                         </p>
+
+                        {chan.screenshot && (
+                          <div className="mt-4 pt-4 border-t border-zinc-100 flex flex-col gap-2">
+                            <span className="text-[10px] text-zinc-400 font-bold font-mono uppercase tracking-wider">Visualização da Publicação (Print)</span>
+                            <div className="relative rounded-xl overflow-hidden border border-zinc-200/85 bg-zinc-50 shadow-sm hover:shadow-md transition-shadow inline-block">
+                              <img 
+                                src={chan.screenshot} 
+                                alt={`Visualização de ${chan.name}`}
+                                className={`h-auto object-contain transition-transform duration-300 hover:scale-[1.02] ${
+                                  chan.id === 'ig_stories' ? 'max-w-[180px] sm:max-w-[220px]' : 'max-w-[280px] sm:max-w-[340px]'
+                                }`}
+                                referrerPolicy="no-referrer"
+                              />
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
